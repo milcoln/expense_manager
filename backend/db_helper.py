@@ -17,7 +17,8 @@ def get_db_cursor(commit=False):
         port=DB_PORT,
         user=DB_USER,
         password=DB_PASSWORD,
-        database=DB_NAME
+        database=DB_NAME,
+        connection_timeout=10,
     )
     cursor = connection.cursor(dictionary=True)
     yield cursor

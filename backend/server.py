@@ -45,6 +45,20 @@ def health_check():
     return {"status": "ok"}
 
 
+@app.get("/health/db")
+def health_db():
+    try:
+        with db_helper.get_db_cursor() as cursor:
+            cursor.execute("SELECT 1")
+            cursor.fetchone()
+        return {"status": "ok", "host": db_helper.DB_HOST, "port": db_helper.DB_PORT}
+    except Exception as e:
+        raise HTTPException(
+            status_code=500,
+            detail=f"DB connection failed ({db_helper.DB_HOST}:{db_helper.DB_PORT}): {e}",
+        )
+
+
 # ──────────────────────────── AUTH ROUTES ──────────────────────────────────
 
 @app.post("/register", status_code=status.HTTP_201_CREATED)
